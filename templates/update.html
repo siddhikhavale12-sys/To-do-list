@@ -5,7 +5,8 @@
 <div class="container my-3">
     <div class="container2 my-3 rounded p-3">
         <h1> update Task</h1>
-        <form>
+
+        <form action="/update/{{todo.srno}}" method="post">
             <div class="mb-3">
                 <label for="title" class="form-label">Task title </label>
                 <input type="text " class="form-control" id="title" name="title">
@@ -19,3 +20,4 @@
         </form>
     </div>
 </div>
+{% endbblock body%}
