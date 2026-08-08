@@ -19,6 +19,47 @@
         </form>
     </div>
 </div>
+<div class="container my-3">
+    <div class="container2 my-3 rounded p-3">
 
+        {% if allTodos|length ==0 %}
+        <div class="alert alert-info" role="alert">
+            no tasks yet ,Add one !
+            <thead>
+                <tr>
+                    <th scope="col">Srno.</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Time</th>
+                    <th scope="col"> Status</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
 
-{% endblock body %}
+            <tbody>
+                {% for todo in allTodos %}
+                <tr>
+                    <th scope="row">{{loop.index}}</th>
+                    <td>{{todo.title}}</td>
+                    <td>{{todo.desc}}</td>
+                    <td>{{todo.date_created}}</td>
+                    <td>{{todo.Status}}</td>
+                    <td>
+                        <button type="button" class="btn btn-outline-primary">updates</button>
+                        <button type="button" class="btn btn-outline-danger">Delete</button>
+
+                        <button type="button" class="btn btn-outline-sucess">Mark as complete</button>
+
+                    </td>
+                </tr>
+
+                {% endfor%}
+
+            </tbody>
+            </table>
+            {%endif%}
+        </div>
+    </div>
+</div>
+
+    {% endblock body %}
